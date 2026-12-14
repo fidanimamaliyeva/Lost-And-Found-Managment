@@ -47,6 +47,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/lookups").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/found-items", "/api/found-items/*").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                 .anyRequest().authenticated())
             // Giriş yapılmamışsa tarayıcıya şifre penceresi açtırmak yerine sadece 401 dön
