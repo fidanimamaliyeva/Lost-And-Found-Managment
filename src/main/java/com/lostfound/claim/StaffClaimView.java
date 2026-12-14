@@ -3,7 +3,7 @@ package com.lostfound.claim;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
-// Personelin gördüğü hâli: gizli detay ve talep edenin iletişim bilgileri dahil
+// Personelin gördüğü hâli: gizli ayrıntılar ve talep edenin iletişim bilgileri dahil
 public record StaffClaimView(
         long id,
         String status,
@@ -24,5 +24,7 @@ public record StaffClaimView(
         Long lostReportId,
         String lostTitle,
         String lostDescription,
+        String lostSecretDetails,
+        Long matchId,
         BigDecimal matchScore) {
 }

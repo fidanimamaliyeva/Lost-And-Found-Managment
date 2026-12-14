@@ -96,8 +96,12 @@ public class ClaimService {
 
     // ================= Personel =================
 
+    /**
+     * @param matched null = hepsi, true = sadece bir eşleşmeden açılan talepler,
+     *                false = eşleşmesi olmayan (aramadan doğrudan açılan) talepler
+     */
     @Transactional(readOnly = true)
-    public List<StaffClaimView> staffClaims(long staffId, String status) {
+    public List<StaffClaimView> staffClaims(long staffId, String status, Boolean matched) {
         StaffInfo staff = staffInfo(staffId);
 
         StringBuilder sql = new StringBuilder("""
@@ -110,7 +114,8 @@ public class ClaimService {
                        CASE WHEN fr.storage_location_id IS NULL THEN NULL
                             ELSE location_path(fr.storage_location_id) END AS storage_location,
                        c.lost_report_id, li.title AS lost_title, li.description AS lost_description,
-                       m.score AS match_score
+                       li.secret_details AS lost_secret_details,
+                       c.match_id, m.score AS match_score
                 FROM claims c
                 JOIN users u          ON u.user_id = c.claimant_user_id
                 JOIN found_reports fr ON fr.found_report_id = c.found_report_id
@@ -134,6 +139,9 @@ public class ClaimService {
             sql.append(" AND c.status = ?");
             args.add(s);
         }
+        if (matched != null) {
+            sql.append(matched ? " AND c.match_id IS NOT NULL" : " AND c.match_id IS NULL");
+        }
         sql.append(" ORDER BY c.created_at LIMIT 200");
 
         return jdbc.query(sql.toString(), (rs, rowNum) -> new StaffClaimView(
@@ -156,6 +164,8 @@ public class ClaimService {
                 rs.getObject("lost_report_id", Long.class),
                 rs.getString("lost_title"),
                 rs.getString("lost_description"),
+                rs.getString("lost_secret_details"),
+                rs.getObject("match_id", Long.class),
                 rs.getBigDecimal("match_score")),
                 args.toArray());
     }

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulunan Eşyalar – İstanbul Havalimanı Kayıp Eşya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <main>
+    <section class="hero">
+      <h1>Eşyanızı mı kaybettiniz?</h1>
+      <p>İstanbul Havalimanı'nda bulunan eşyalar arasında arama yapın. Giriş yapmadan arayabilirsiniz.</p>
+
+      <form id="searchForm" class="form-grid">
+        <div class="wide">
+          <label for="q">Ne arıyorsunuz?</label>
+          <input id="q" name="q" placeholder="ör. cüzdan, kulaklık, pasaport">
+        </div>
+        <div>
+          <label>Kategori</label>
+          <div id="category"></div>
+        </div>
+        <div>
+          <label for="color">Renk</label>
+          <select id="color" name="color"></select>
+        </div>
+        <div>
+          <label for="location">Konum</label>
+          <input id="location" name="location" placeholder="ör. Dış Hatlar, Metro">
+        </div>
+        <div>
+          <label for="from">Kaybettiğiniz tarih</label>
+          <input id="from" name="from" type="date">
+          <div class="hint" style="color:#e9e2cc">Bu tarihten sonra bulunan eşyalar gösterilir.</div>
+        </div>
+        <div class="wide actions" style="margin-top:0">
+          <button class="btn" type="submit">Ara</button>
+          <button class="btn secondary" type="reset" id="resetBtn">Temizle</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="msg" class="msg hidden"></div>
+
+    <!-- Kategori seçilmeden: kategori kartları -->
+    <section id="categoryStep">
+      <h2>Kategoriye göre göz atın</h2>
+      <div id="categoryGrid" class="cat-grid"></div>
+    </section>
+
+    <!-- Kategori seçilince: sonuçlar -->
+    <section id="resultStep" class="hidden">
+      <div class="crumb">
+        <span>Kategori: <b id="chosenCategory"></b></span>
+        <button class="btn secondary small" type="button" id="backToCategories">← Tüm kategoriler</button>
+      </div>
+      <p id="summary" class="subtitle"></p>
+      <div id="results" class="grid"></div>
+      <div class="pager">
+        <button class="btn secondary small" id="prevBtn">← Önceki</button>
+        <span id="pageInfo" class="meta"></span>
+        <button class="btn secondary small" id="nextBtn">Sonraki →</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personel Paneli – İstanbul Havalimanı Kayıp Eşya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <main>
+    <h1>Personel Paneli</h1>
+    <p class="subtitle">Bulunan eşyaları kaydedin, talepleri inceleyin ve teslim edin.</p>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">Genel Durum</button>
+      <button class="tab" data-tab="suggestions">Eşleşme Önerileri <span id="suggestCount" class="count hidden"></span></button>
+      <button class="tab" data-tab="claims">Talepler <span id="pendingCount" class="count hidden"></span></button>
+      <button class="tab" data-tab="found">Bulunan Eşya Gir</button>
+      <button class="tab" data-tab="mine">Girdiğim Eşyalar</button>
+    </nav>
+
+    <div id="msg" class="msg hidden"></div>
+
+    <!-- Genel durum -->
+    <section data-panel="dashboard">
+      <div id="statCards" class="stats"></div>
+      <div class="card">
+        <h2>Son 12 ay</h2>
+        <div id="monthlyChart"></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h2>Kategoriler</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Kategori</th><th>Kayıp</th><th>Bulunan</th><th>Teslim</th><th>Oran</th></tr></thead>
+            <tbody id="categoryRows"></tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <h2>En yoğun konumlar</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>#</th><th>Konum</th><th>Kayıp</th><th>Bulunan</th></tr></thead>
+            <tbody id="locationRows"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eşleşme önerileri -->
+    <section data-panel="suggestions" class="hidden">
+      <p class="subtitle">Sistem, kayıp bildirimlerini depodaki eşyalarla otomatik karşılaştırır. İki tarafın gizli ayrıntılarını
+        karşılaştırıp eşleşmenin doğru olup olmadığına siz karar verin. Onaylanan eşleşmede yolcuya
+        "teslim alabilirsiniz" bildirimi gider; teslimi <b>Talepler</b> sekmesinden yaparsınız.</p>
+      <div class="actions" style="margin:0 0 14px; align-items:center">
+        <label style="margin:0">En düşük puan:</label>
+        <select id="minScore" style="width:auto">
+          <option value="80">80 ve üzeri (yüksek)</option>
+          <option value="60">60 ve üzeri</option>
+          <option value="50" selected>50 ve üzeri (tümü)</option>
+        </select>
+      </div>
+      <div id="suggestionList"></div>
+    </section>
+
+    <!-- Talepler -->
+    <section data-panel="claims" class="hidden">
+      <div class="actions" style="margin:0 0 14px; align-items:center">
+        <label style="margin:0">Durum:</label>
+        <select id="claimFilter" style="width:auto">
+          <option value="PENDING">Bekleyen (eşleşmesi olmayan)</option>
+          <option value="APPROVED">Onaylanan (teslim bekleyen)</option>
+          <option value="REJECTED">Reddedilen</option>
+          <option value="">Tümü</option>
+        </select>
+      </div>
+      <div id="claimList"></div>
+    </section>
+
+    <!-- Bulunan eşya gir -->
+    <section class="card hidden" data-panel="found">
+      <h2>Bulunan eşya kaydı</h2>
+      <form id="foundForm" class="form-grid">
+        <div class="wide">
+          <label>Başlık</label>
+          <input name="title" required maxlength="120" placeholder="ör. Kahverengi deri cüzdan">
+        </div>
+        <div>
+          <label>Kategori</label>
+          <div id="categoryPicker"></div>
+        </div>
+        <div>
+          <label>Renk</label>
+          <select name="colorId"></select>
+        </div>
+        <div>
+          <label>Marka</label>
+          <input name="brand" maxlength="60" placeholder="isteğe bağlı">
+        </div>
+        <div class="wide">
+          <label>Açıklama (herkese açık)</label>
+          <textarea name="description" maxlength="2000"></textarea>
+        </div>
+        <div class="wide">
+          <label>Gizli ayrıntı (sadece personel görür)</label>
+          <textarea name="secretDetails" maxlength="1000" placeholder="ör. içindeki kimlikteki isim, seri numarası"></textarea>
+          <div class="hint">Talepte bulunan kişinin anlattıklarını bununla karşılaştıracaksınız.</div>
+        </div>
+        <div class="wide">
+          <label>Bulunduğu yer</label>
+          <select name="locationId" required></select>
+        </div>
+        <div class="wide">
+          <label>Saklandığı yer</label>
+          <select name="storageLocationId"></select>
+        </div>
+        <div>
+          <label>Bulunma zamanı</label>
+          <input name="foundAt" type="datetime-local" required>
+        </div>
+        <div class="wide actions" style="margin-top:0">
+          <button class="btn" type="submit">Kaydet</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Girdiğim eşyalar -->
+    <section data-panel="mine" class="hidden">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Eşya</th><th>Bulunduğu yer</th><th>Saklama</th><th>Zaman</th><th>Durum</th><th>Eşleşme</th></tr></thead>
+        <tbody id="foundRows"></tbody>
+      </table></div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>

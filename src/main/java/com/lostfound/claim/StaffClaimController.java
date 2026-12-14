@@ -28,9 +28,12 @@ public class StaffClaimController {
         this.currentUser = currentUser;
     }
 
+    /** ?status=PENDING&matched=true|false (ikisi de isteğe bağlı) */
     @GetMapping
-    public List<StaffClaimView> list(@RequestParam(required = false) String status, Authentication auth) {
-        return claims.staffClaims(currentUser.id(auth), status);
+    public List<StaffClaimView> list(@RequestParam(required = false) String status,
+                                     @RequestParam(required = false) Boolean matched,
+                                     Authentication auth) {
+        return claims.staffClaims(currentUser.id(auth), status, matched);
     }
 
     @PostMapping("/{id}/approve")

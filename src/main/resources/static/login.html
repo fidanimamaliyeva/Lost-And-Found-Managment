@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş / Kayıt – İstanbul Havalimanı Kayıp Eşya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <main>
+    <div id="msg" class="msg hidden"></div>
+    <div class="two-col">
+      <section class="card">
+        <h2>Giriş yap</h2>
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginEmail">E-posta</label>
+            <input id="loginEmail" name="email" type="email" required autocomplete="username">
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label for="loginPassword">Şifre</label>
+            <input id="loginPassword" name="password" type="password" required autocomplete="current-password">
+          </div>
+          <div class="actions"><button class="btn" type="submit">Giriş</button></div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Yeni hesap</h2>
+        <form id="registerForm" class="form-grid">
+          <div>
+            <label>Ad</label>
+            <input name="firstName" id="regFirst" required maxlength="60">
+          </div>
+          <div>
+            <label>Soyad</label>
+            <input name="lastName" id="regLast" required maxlength="60">
+          </div>
+          <div class="wide">
+            <label>E-posta</label>
+            <input name="email" id="regEmail" type="text" required maxlength="40" autocomplete="off"
+                   placeholder="ornek.ad@gmail.com" spellcheck="false" autocapitalize="off">
+            <div class="hint">@ öncesi en fazla 25 karakter. Uzantı: gmail, hotmail, outlook, yahoo veya icloud (.com).
+              @'dan sonra ilk harfi yazmanız yeterli.</div>
+          </div>
+          <div class="wide">
+            <label>Şifre</label>
+            <input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+            <div class="hint">En az 8 karakter.</div>
+          </div>
+          <div class="wide">
+            <label>Telefon (isteğe bağlı)</label>
+            <div id="phoneField"></div>
+          </div>
+          <div class="wide actions" style="margin-top:0"><button class="btn" type="submit">Kayıt ol</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
