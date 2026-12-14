@@ -46,6 +46,10 @@ public class SecurityConfig {
             .securityContext(sc -> sc.securityContextRepository(securityContextRepository))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/error").permitAll()
+                // Arayüz dosyaları herkese açık; giriş gerektiren sayfalar oturumu kendileri kontrol eder,
+                // verinin kendisi zaten aşağıdaki API kurallarıyla korunuyor
+                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/login.html", "/app.html", "/staff.html",
+                        "/css/**", "/js/**", "/favicon.ico").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/lookups").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/found-items", "/api/found-items/*").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()

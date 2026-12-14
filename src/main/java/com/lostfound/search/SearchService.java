@@ -44,6 +44,10 @@ public class SearchService {
     public PageResponse<PublicFoundItem> search(String q, String category, String color, String location,
                                                 LocalDate from, LocalDate to,
                                                 Integer page, Integer size) {
+        // Bulunan eşyaların tamamı tek seferde gezilemesin (sahte talepleri zorlaştırır): kategori zorunlu
+        if (!hasText(category)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Lütfen önce bir kategori seçin");
+        }
         if (from != null && to != null && from.isAfter(to)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Başlangıç tarihi bitişten sonra olamaz");
         }
@@ -55,17 +59,16 @@ public class SearchService {
         StringBuilder where = new StringBuilder(" WHERE 1 = 1");
         List<Object> args = new ArrayList<>();
 
+        // Üst kategori seçilirse alt kategoriler de gelsin
+        where.append(" AND (v.category = ? OR v.parent_category = ?)");
+        args.add(category.trim());
+        args.add(category.trim());
+
         if (hasText(q)) {
             String like = contains(q);
             where.append(" AND (v.title ILIKE ? OR v.description ILIKE ?)");
             args.add(like);
             args.add(like);
-        }
-        if (hasText(category)) {
-            // Üst kategori seçilirse alt kategoriler de gelsin
-            where.append(" AND (v.category = ? OR v.parent_category = ?)");
-            args.add(category.trim());
-            args.add(category.trim());
         }
         if (hasText(color)) {
             where.append(" AND v.color = ?");

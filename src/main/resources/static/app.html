@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panelim – İstanbul Havalimanı Kayıp Eşya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <main>
+    <h1>Panelim</h1>
+    <p class="subtitle">Kayıp bildirimlerinizi, olası eşleşmeleri ve taleplerinizi buradan takip edin.</p>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="report">Kayıp Bildir</button>
+      <button class="tab" data-tab="lost">Bildirimlerim</button>
+      <button class="tab" data-tab="matches">Eşleşmeler</button>
+      <button class="tab" data-tab="claims">Taleplerim</button>
+      <button class="tab" data-tab="notifications">Bildirimler <span id="unreadCount" class="count hidden"></span></button>
+    </nav>
+
+    <div id="msg" class="msg hidden"></div>
+
+    <!-- Kayıp bildir -->
+    <section class="card" data-panel="report">
+      <h2>Kayıp eşya bildirimi</h2>
+      <form id="lostForm" class="form-grid">
+        <div class="wide">
+          <label>Başlık</label>
+          <input name="title" required maxlength="120" placeholder="ör. Siyah deri cüzdan">
+        </div>
+        <div>
+          <label>Kategori</label>
+          <div id="categoryPicker"></div>
+        </div>
+        <div>
+          <label>Renk</label>
+          <select name="colorId"></select>
+        </div>
+        <div>
+          <label>Marka</label>
+          <input name="brand" maxlength="60" placeholder="isteğe bağlı">
+        </div>
+        <div class="wide">
+          <label>Açıklama</label>
+          <textarea name="description" maxlength="2000" placeholder="Eşyanın görünüşü, içindekiler..."></textarea>
+        </div>
+        <div class="wide">
+          <label>Gizli ayrıntı</label>
+          <textarea name="secretDetails" maxlength="1000" placeholder="Yalnızca sizin bildiğiniz bir ayrıntı (kimseye gösterilmez)"></textarea>
+          <div class="hint">Bu bilgi herkese açık listelerde görünmez.</div>
+        </div>
+        <div class="wide">
+          <label>Kaybettiğiniz yer</label>
+          <select name="locationId" required></select>
+        </div>
+        <div>
+          <label>En erken ne zaman?</label>
+          <input name="lostFrom" type="datetime-local" required>
+        </div>
+        <div>
+          <label>En geç ne zaman?</label>
+          <input name="lostTo" type="datetime-local" required>
+          <div class="hint">Aralık en fazla 30 gün olabilir.</div>
+        </div>
+        <div class="wide actions" style="margin-top:0">
+          <button class="btn" type="submit">Bildirimi gönder</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Bildirimlerim -->
+    <section data-panel="lost" class="hidden">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Eşya</th><th>Konum</th><th>Zaman aralığı</th><th>Durum</th><th>Eşleşme</th><th></th></tr></thead>
+        <tbody id="lostRows"></tbody>
+      </table></div>
+    </section>
+
+    <!-- Eşleşmeler -->
+    <section data-panel="matches" class="hidden">
+      <div id="matchList"></div>
+    </section>
+
+    <!-- Taleplerim -->
+    <section data-panel="claims" class="hidden">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Eşya</th><th>Durum</th><th>Açılış</th><th>İnceleme</th><th>Teslim</th><th>Not</th></tr></thead>
+        <tbody id="claimRows"></tbody>
+      </table></div>
+    </section>
+
+    <!-- Bildirimler -->
+    <section data-panel="notifications" class="hidden">
+      <div class="actions" style="margin:0 0 12px"><button class="btn secondary small" id="readAllBtn">Tümünü okundu işaretle</button></div>
+      <div class="card" style="padding:0" id="notifList"></div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
