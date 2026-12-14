@@ -1,7 +1,8 @@
 package com.lostfound.auth;
 
-import com.lostfound.user.User;
-import com.lostfound.user.UserRepository;
+import com.lostfound.user.UserAccount;
+import com.lostfound.user.UserQueries;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -10,23 +11,21 @@ import org.springframework.stereotype.Service;
 @Service
 public class AppUserDetailsService implements UserDetailsService {
 
-    private final UserRepository users;
+    private final UserQueries users;
 
-    public AppUserDetailsService(UserRepository users) {
+    public AppUserDetailsService(UserQueries users) {
         this.users = users;
     }
 
     @Override
     public UserDetails loadUserByUsername(String email) {
-        User u = users.findByEmailIgnoreCase(email.trim())
+        UserAccount u = users.findByEmail(email.trim())
                 .orElseThrow(() -> new UsernameNotFoundException("Kullanıcı bulunamadı"));
 
-        // Spring Security'nin kendi "User" sınıfı; bizimkiyle karışmasın diye tam adıyla yazıyoruz
-        return org.springframework.security.core.userdetails.User
-                .withUsername(u.getEmail())
-                .password(u.getPasswordHash())
-                .roles(u.getRole().getCode())   // USER -> ROLE_USER
-                .disabled(!u.isActive())
+        return User.withUsername(u.email())
+                .password(u.passwordHash())
+                .roles(u.role())            // USER -> ROLE_USER
+                .disabled(!u.active())
                 .build();
     }
 }
