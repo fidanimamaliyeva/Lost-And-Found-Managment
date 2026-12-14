@@ -1,6 +1,6 @@
 package com.lostfound.auth;
 
-import com.lostfound.user.User;
+import com.lostfound.user.UserAccount;
 
 // Şifre hash'i asla dışarı verilmez; sadece bu alanlar döner
 public record UserResponse(
@@ -12,9 +12,8 @@ public record UserResponse(
         String role,
         Integer organizationId) {
 
-    public static UserResponse from(User u) {
-        return new UserResponse(
-                u.getId(), u.getFirstName(), u.getLastName(), u.getEmail(),
-                u.getPhone(), u.getRole().getCode(), u.getOrganizationId());
+    public static UserResponse from(UserAccount u) {
+        return new UserResponse(u.id(), u.firstName(), u.lastName(), u.email(),
+                u.phone(), u.role(), u.organizationId());
     }
 }
