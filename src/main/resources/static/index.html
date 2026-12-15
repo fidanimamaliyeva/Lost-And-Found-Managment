@@ -3,71 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bulunan Eşyalar – İstanbul Havalimanı Kayıp Eşya</title>
+  <title>İST Kayıp Eşya – İstanbul Havalimanı'nda bulunan eşyalar</title>
+  <meta name="description" content="İstanbul Havalimanı'nda kaybettiğiniz eşyayı arayın, kayıp bildirimi oluşturun, eşyanız bulunduğunda haberdar olun.">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="topbar" id="topbar"></header>
+  <header id="topbar"></header>
 
-  <main>
-    <section class="hero">
-      <h1>Eşyanızı mı kaybettiniz?</h1>
-      <p>İstanbul Havalimanı'nda bulunan eşyalar arasında arama yapın. Giriş yapmadan arayabilirsiniz.</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container">
+        <p class="eyebrow">İstanbul Havalimanı · Kayıp Eşya Ofisi</p>
+        <h1 id="heroTitle">Kaybettiğiniz eşya <em>büyük ihtimalle</em> burada.</h1>
+        <p class="lead">Terminallerde bulunan her eşya kayıt altına alınır. Arayın, bulamazsanız bildirin; eşyanız bulunduğu anda sistem sizi haberdar eder.</p>
+        <div class="quick">
+          <a class="quick-tile" href="#searchForm" id="qSearch"><span class="pict t1" id="pictSearch"></span><b>Bulunan eşyalarda ara</b><span class="play" id="arr1"></span></a>
+          <a class="quick-tile" href="app.html#report"><span class="pict t4" id="pictReport"></span><b>Kayıp bildir</b><span class="play" id="arr2"></span></a>
+          <a class="quick-tile" href="#howTitle"><span class="pict t6" id="pictId"></span><b>Kimlikle teslim al</b><span class="play" id="arr3"></span></a>
+        </div>
+      </div>
+    </section>
 
-      <form id="searchForm" class="form-grid">
-        <div class="wide">
-          <label for="q">Ne arıyorsunuz?</label>
-          <input id="q" name="q" placeholder="ör. cüzdan, kulaklık, pasaport">
+    <div class="container search-panel">
+      <form class="card" id="searchForm" role="search" aria-label="Bulunan eşyalarda ara">
+        <div class="search-grid">
+          <div class="field q">
+            <label for="q">Ne kaybettiniz?</label>
+            <input id="q" name="q" type="text" placeholder="ör. siyah deri cüzdan, AirPods, pasaport" autocomplete="off">
+          </div>
+          <div class="field">
+            <label>Kategori <span class="req">*</span></label>
+            <div id="categoryPicker"></div>
+          </div>
+          <div class="field">
+            <label for="color">Renk</label>
+            <select id="color" name="color"></select>
+          </div>
+          <div class="field">
+            <label for="location">Konum</label>
+            <input id="location" name="location" type="text" placeholder="ör. Dış Hatlar">
+          </div>
+          <div class="field">
+            <label for="from">Kaybettiğiniz tarih</label>
+            <input id="from" name="from" type="date">
+          </div>
+          <button class="btn primary" type="submit">Ara</button>
         </div>
-        <div>
-          <label>Kategori</label>
-          <div id="category"></div>
-        </div>
-        <div>
-          <label for="color">Renk</label>
-          <select id="color" name="color"></select>
-        </div>
-        <div>
-          <label for="location">Konum</label>
-          <input id="location" name="location" placeholder="ör. Dış Hatlar, Metro">
-        </div>
-        <div>
-          <label for="from">Kaybettiğiniz tarih</label>
-          <input id="from" name="from" type="date">
-          <div class="hint" style="color:#e9e2cc">Bu tarihten sonra bulunan eşyalar gösterilir.</div>
-        </div>
-        <div class="wide actions" style="margin-top:0">
-          <button class="btn" type="submit">Ara</button>
-          <button class="btn secondary" type="reset" id="resetBtn">Temizle</button>
-        </div>
+        <div id="searchMsg" class="hidden" style="margin-top:16px"></div>
       </form>
-    </section>
+    </div>
 
-    <div id="msg" class="msg hidden"></div>
+    <!-- Kategori seçilmeden: göz at + nasıl çalışır -->
+    <div class="container" id="browse">
+      <section class="section" aria-labelledby="catTitle">
+        <div class="section-head">
+          <div>
+            <h2 id="catTitle">Kategoriye göre göz atın</h2>
+            <p>Eşyaların listelenmesi için önce bir kategori seçin. Bu, yalnızca gerçek sahiplerin eşyasına ulaşmasını kolaylaştırır.</p>
+          </div>
+        </div>
+        <div class="cat-grid" id="catGrid">
+          <div class="skeleton" style="height:76px"></div><div class="skeleton" style="height:76px"></div>
+          <div class="skeleton" style="height:76px"></div><div class="skeleton" style="height:76px"></div>
+        </div>
+      </section>
 
-    <!-- Kategori seçilmeden: kategori kartları -->
-    <section id="categoryStep">
-      <h2>Kategoriye göre göz atın</h2>
-      <div id="categoryGrid" class="cat-grid"></div>
-    </section>
+      <section class="section" aria-labelledby="howTitle" style="margin-bottom:64px">
+        <div class="section-head"><h2 id="howTitle">Nasıl çalışır?</h2></div>
+        <ol class="steps" style="padding:0;margin:0">
+          <li class="step" style="list-style:none"><h3>Bildirin</h3><p>Ne, nerede ve ne zaman kaybolduğunu yazın. Sadece sizin bildiğiniz bir ayrıntı ekleyin.</p></li>
+          <li class="step" style="list-style:none"><h3>Sistem eşleştirir</h3><p>Bildiriminiz; kategori, konum, renk, marka, tarih ve açıklamaya göre bulunan eşyalarla otomatik karşılaştırılır.</p></li>
+          <li class="step" style="list-style:none"><h3>Talep edin</h3><p>Uygun bir eşleşme olursa bildirim alırsınız. "Bu benim" diyerek sahiplik talebi açarsınız.</p></li>
+          <li class="step" style="list-style:none"><h3>Kimlikle teslim alın</h3><p>Personel talebinizi onayladıktan sonra eşyanızı Kayıp Eşya Ofisi'nden kimliğinizle teslim alırsınız.</p></li>
+        </ol>
+        <div class="row" style="margin-top:24px">
+          <a class="btn" href="app.html#report">Kayıp bildir</a>
+          <a class="btn secondary" href="app.html#found">Eşya buldum</a>
+          <span class="muted" style="font-size:13px">Bildirim oluşturmak için giriş yapmanız gerekir.</span>
+        </div>
+      </section>
+    </div>
 
     <!-- Kategori seçilince: sonuçlar -->
-    <section id="resultStep" class="hidden">
-      <div class="crumb">
-        <span>Kategori: <b id="chosenCategory"></b></span>
-        <button class="btn secondary small" type="button" id="backToCategories">← Tüm kategoriler</button>
+    <div class="container hidden" id="results" style="padding-top:40px;padding-bottom:64px">
+      <div class="results-bar">
+        <span class="crumb-pill" id="crumb"></span>
+        <span class="muted" id="summary" aria-live="polite"></span>
+        <span class="spacer"></span>
+        <button class="btn ghost sm" type="button" id="clearBtn">← Tüm kategoriler</button>
       </div>
-      <p id="summary" class="subtitle"></p>
-      <div id="results" class="grid"></div>
-      <div class="pager">
-        <button class="btn secondary small" id="prevBtn">← Önceki</button>
-        <span id="pageInfo" class="meta"></span>
-        <button class="btn secondary small" id="nextBtn">Sonraki →</button>
-      </div>
-    </section>
+      <div class="grid-cards" id="resultGrid"></div>
+      <nav class="pager" id="pager" aria-label="Sayfalar"></nav>
+    </div>
   </main>
 
-  <script src="js/common.js"></script>
-  <script src="js/search.js"></script>
+  <footer id="footer"></footer>
+  <script src="js/core.js"></script>
+  <script src="js/pages/home.js"></script>
 </body>
 </html>

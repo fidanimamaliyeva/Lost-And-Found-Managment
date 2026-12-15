@@ -48,10 +48,12 @@ public class SecurityConfig {
                 .requestMatchers("/error").permitAll()
                 // Arayüz dosyaları herkese açık; giriş gerektiren sayfalar oturumu kendileri kontrol eder,
                 // verinin kendisi zaten aşağıdaki API kurallarıyla korunuyor
-                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/login.html", "/app.html", "/staff.html",
+                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/item.html", "/login.html", "/app.html", "/staff.html",
                         "/css/**", "/js/**", "/favicon.ico").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/lookups").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/found-items", "/api/found-items/*").permitAll()
+                // Fotoğraflar: kimin görebileceğine PhotoService karar verir (depodaki eşyalar herkese açık)
+                .requestMatchers(HttpMethod.GET, "/api/found-reports/*/photos", "/api/photos/*").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                 .requestMatchers("/api/staff/**").hasAnyRole("STAFF", "ADMIN")
                 .anyRequest().authenticated())

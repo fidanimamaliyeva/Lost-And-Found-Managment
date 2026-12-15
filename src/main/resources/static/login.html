@@ -3,64 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Giriş / Kayıt – İstanbul Havalimanı Kayıp Eşya</title>
+  <title>Giriş yap – İST Kayıp Eşya</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: var(--s-12); align-items: center; min-height: calc(100vh - var(--topbar-h) - 140px); }
+    .auth-side h1 { font-size: var(--fs-44); line-height: 1.08; letter-spacing: -.025em; max-width: 14ch; }
+    .auth-side ul { list-style: none; padding: 0; margin: var(--s-8) 0 0; display: grid; gap: var(--s-4); }
+    .auth-side li { display: flex; gap: var(--s-3); color: var(--c-ink-2); }
+    .auth-side li .item-icon { width: 36px; height: 36px; }
+    @media (max-width: 1024px) { .auth { grid-template-columns: 1fr; } .auth-side { display: none; } }
+  </style>
 </head>
 <body>
-  <header class="topbar" id="topbar"></header>
+  <header id="topbar"></header>
+  <main id="main">
+    <div class="container page">
+      <div class="auth">
+        <section class="auth-side" aria-hidden="true">
+          <p class="eyebrow">İST Kayıp Eşya</p>
+          <h1 style="margin-top:12px">Eşyanızı bulduğumuzda ilk siz bilin.</h1>
+          <ul id="perks"></ul>
+        </section>
 
-  <main>
-    <div id="msg" class="msg hidden"></div>
-    <div class="two-col">
-      <section class="card">
-        <h2>Giriş yap</h2>
-        <form id="loginForm">
-          <div class="field">
-            <label for="loginEmail">E-posta</label>
-            <input id="loginEmail" name="email" type="email" required autocomplete="username">
+        <section class="card" style="padding:32px">
+          <div class="tabs" role="tablist" style="margin-bottom:24px">
+            <button class="tab" role="tab" id="tabLogin" aria-controls="loginForm" aria-selected="true">Giriş yap</button>
+            <button class="tab" role="tab" id="tabRegister" aria-controls="registerForm" aria-selected="false">Hesap oluştur</button>
           </div>
-          <div class="field" style="margin-top:10px">
-            <label for="loginPassword">Şifre</label>
-            <input id="loginPassword" name="password" type="password" required autocomplete="current-password">
-          </div>
-          <div class="actions"><button class="btn" type="submit">Giriş</button></div>
-        </form>
-      </section>
+          <div id="msg" class="hidden" style="margin-bottom:16px"></div>
 
-      <section class="card">
-        <h2>Yeni hesap</h2>
-        <form id="registerForm" class="form-grid">
-          <div>
-            <label>Ad</label>
-            <input name="firstName" id="regFirst" required maxlength="60">
-          </div>
-          <div>
-            <label>Soyad</label>
-            <input name="lastName" id="regLast" required maxlength="60">
-          </div>
-          <div class="wide">
-            <label>E-posta</label>
-            <input name="email" id="regEmail" type="text" required maxlength="40" autocomplete="off"
-                   placeholder="ornek.ad@gmail.com" spellcheck="false" autocapitalize="off">
-            <div class="hint">@ öncesi en fazla 25 karakter. Uzantı: gmail, hotmail, outlook, yahoo veya icloud (.com).
-              @'dan sonra ilk harfi yazmanız yeterli.</div>
-          </div>
-          <div class="wide">
-            <label>Şifre</label>
-            <input name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
-            <div class="hint">En az 8 karakter.</div>
-          </div>
-          <div class="wide">
-            <label>Telefon (isteğe bağlı)</label>
-            <div id="phoneField"></div>
-          </div>
-          <div class="wide actions" style="margin-top:0"><button class="btn" type="submit">Kayıt ol</button></div>
-        </form>
-      </section>
+          <form id="loginForm" class="stack" novalidate>
+            <div class="field">
+              <label for="loginEmail">E-posta</label>
+              <input id="loginEmail" name="email" type="email" required autocomplete="username">
+            </div>
+            <div class="field">
+              <label for="loginPassword">Şifre</label>
+              <input id="loginPassword" name="password" type="password" required autocomplete="current-password">
+            </div>
+            <button class="btn primary block" type="submit" style="margin-top:24px">Giriş yap</button>
+          </form>
+
+          <form id="registerForm" class="hidden" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="regFirst">Ad <span class="req">*</span></label>
+                <input id="regFirst" name="firstName" required maxlength="60" autocomplete="given-name">
+              </div>
+              <div class="field">
+                <label for="regLast">Soyad <span class="req">*</span></label>
+                <input id="regLast" name="lastName" required maxlength="60" autocomplete="family-name">
+              </div>
+              <div class="field full">
+                <label for="regEmail">E-posta <span class="req">*</span></label>
+                <input id="regEmail" name="email" type="text" required maxlength="40" autocomplete="off"
+                       placeholder="ad.soyad@gmail.com" spellcheck="false" autocapitalize="off" aria-describedby="emailHint">
+                <span class="hint" id="emailHint">@ öncesi en fazla 25 karakter. gmail, hotmail, outlook, yahoo veya icloud (.com). @'dan sonra ilk harfi yazmanız yeterli.</span>
+              </div>
+              <div class="field full">
+                <label for="regPassword">Şifre <span class="req">*</span></label>
+                <input id="regPassword" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+                <span class="hint">En az 8 karakter.</span>
+              </div>
+              <div class="field full">
+                <label>Telefon <span class="muted" style="font-weight:400">(isteğe bağlı)</span></label>
+                <div id="phoneField"></div>
+              </div>
+            </div>
+            <button class="btn primary block" type="submit" style="margin-top:24px">Hesap oluştur</button>
+            <p class="hint" style="margin-top:12px;text-align:center">Hesap oluşturarak bildirimlerinizi ve taleplerinizi takip edebilirsiniz.</p>
+          </form>
+        </section>
+      </div>
     </div>
   </main>
-
-  <script src="js/common.js"></script>
-  <script src="js/login.js"></script>
+  <footer id="footer"></footer>
+  <script src="js/core.js"></script>
+  <script src="js/pages/login.js"></script>
 </body>
 </html>

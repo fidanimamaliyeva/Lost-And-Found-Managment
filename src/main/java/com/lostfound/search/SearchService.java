@@ -19,7 +19,11 @@ public class SearchService {
 
     private static final String COLUMNS = """
             v.found_report_id, v.title, v.description, v.parent_category, v.category,
-            v.color, v.brand, v.found_location, v.found_date, v.status
+            v.color, v.brand, v.found_location, v.found_date, v.status,
+            (SELECT min(ph.photo_id)
+               FROM found_reports f2
+               JOIN item_photos ph ON ph.item_id = f2.item_id
+              WHERE f2.found_report_id = v.found_report_id) AS cover_photo_id
             """;
 
     private static final RowMapper<PublicFoundItem> ROW_MAPPER = (rs, rowNum) -> new PublicFoundItem(
@@ -32,7 +36,8 @@ public class SearchService {
             rs.getString("brand"),
             rs.getString("found_location"),
             rs.getObject("found_date", LocalDate.class),
-            rs.getString("status"));
+            rs.getString("status"),
+            rs.getObject("cover_photo_id", Long.class));
 
     private final JdbcTemplate jdbc;
 
