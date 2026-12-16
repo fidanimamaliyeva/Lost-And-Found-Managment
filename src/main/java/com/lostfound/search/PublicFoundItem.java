@@ -13,5 +13,6 @@ public record PublicFoundItem(
         String brand,
         String foundLocation,
         LocalDate foundDate,
-        String status) {
+        String status,
+        Long coverPhotoId) {   // ilk fotoğrafın numarası; fotoğraf yoksa null
 }
